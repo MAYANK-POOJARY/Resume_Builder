@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Your colours. Each name becomes a Tailwind class: bg-desk, text-ink, etc. */
+@theme {
+  --color-desk: #e4e7ec;
+  --color-paper: #ffffff;
+  --color-ink: #1b2a41;
+  --color-muted: #5b6678;
+  --color-line: #8a94a6;
+  --color-highlighter: #ffd84d;
+  --color-error: #b42318;
+}
+
+/* Connects the fonts loaded in layout.js to the classes font-display and font-body */
+@theme inline {
+  --font-display: var(--font-bricolage);
+  --font-body: var(--font-source-sans);
+}
+
+/* The yellow stroke that sweeps across the sample resume line */
+@keyframes sweep {
+  from { background-size: 0% 100%; }
+  to   { background-size: 100% 100%; }
+}
+
+.highlight {
+  background: linear-gradient(var(--color-highlighter), var(--color-highlighter))
+    no-repeat left center / 0% 100%;
+  animation: sweep 0.9s 0.5s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
